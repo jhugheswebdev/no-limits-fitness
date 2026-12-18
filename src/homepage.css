@@ -262,7 +262,6 @@ h1 .stroke { left: 42%; width: 55%; height: .235em; bottom: -.228em; }
   z-index: -1;
   pointer-events: none;
   inset-block: 0;
-  --print-edge: max(-110px, -1 * var(--gutter));
   width: 52%;
   background: var(--animal-print) left center / cover no-repeat;
   filter: grayscale(1);
@@ -272,6 +271,11 @@ h1 .stroke { left: 42%; width: 55%; height: .235em; bottom: -.228em; }
   mask-composite: intersect;
 }
 .hero::after { left: 0; width: 46%; }
+.mission::before, .first-workout::before {
+  /* The text column stops growing on wide screens. Keep the print at the viewport edge. */
+  --print-edge: calc(-1 * var(--gutter));
+  width: max(52%, 46.5vw);
+}
 .mission::before { left: var(--print-edge); }
 .first-workout::before { right: var(--print-edge); transform: scaleX(-1); }
 .kicker { color: var(--red); margin-bottom: 1.2em; }

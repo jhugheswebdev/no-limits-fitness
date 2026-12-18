@@ -102,6 +102,16 @@ async function checkHomepage(width, height) {
   for (const w of width < 700 ? [320, 375, 390, 600, 700] : [701, 768, 820, 821, 1024, 1280, 1440, 1920]) {
     await page.setViewportSize({ width: w, height });
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Overflow at " + w);
+    const gaps = await page.evaluate(() => {
+      const coach = document.querySelector(".mission");
+      const faq = document.querySelector(".first-workout");
+      return [
+        coach.getBoundingClientRect().left + parseFloat(getComputedStyle(coach, "::before").left),
+        document.documentElement.clientWidth - faq.getBoundingClientRect().right +
+          parseFloat(getComputedStyle(faq, "::before").right),
+      ];
+    });
+    assert.ok(gaps.every(gap => Math.abs(gap) < 1), "Cheetah print inset at " + w + "px");
   }
   await page.setViewportSize({ width, height });
   await checkMembers(page, width);
