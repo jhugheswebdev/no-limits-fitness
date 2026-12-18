@@ -101,6 +101,26 @@ async function checkHomepage(width, height) {
   }
   await page.setViewportSize({ width, height });
   await checkMembers(page, width);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.reload();
+  await page.waitForFunction(() => {
+    const clip = document.querySelector("video.has-frame");
+    return clip && !clip.paused && clip.currentTime > 0 && clip.muted && clip.loop && clip.playsInline;
+  });
+  const reel = page.locator("video");
+  const scroll = atTop => page.evaluate(top => {
+    window.scrollTo({ top: top ? 0 : document.body.scrollHeight, behavior: "instant" });
+  }, atTop);
+  await scroll(false);
+  await page.waitForFunction(() => document.querySelector("video").paused);
+  await scroll(true);
+  await page.getByRole("button", { name: "Pause reel" }).click();
+  await page.getByRole("button", { name: "Play reel" }).waitFor();
+  await scroll(false);
+  await page.waitForFunction(() => document.querySelector("video").getBoundingClientRect().bottom < 0);
+  await scroll(true);
+  await page.waitForFunction(() => document.querySelector("video").getBoundingClientRect().bottom > 0);
+  assert.ok(await reel.evaluate(v => v.paused), "Manual pause should persist");
   await context.close();
 }
 

@@ -82,35 +82,53 @@ function Header() {
 
 function HeroMedia() {
   const video = useRef(null);
+  const manualPlay = useRef(null);
   const [playing, setPlaying] = useState(false);
   const [started, setStarted] = useState(false);
   const [failed, setFailed] = useState(false);
 
+  function play(clip) {
+    clip.play().catch(error => {
+      // Keep the poster and Play button when the browser blocks autoplay.
+      if (error.name !== "AbortError" && error.name !== "NotAllowedError") setFailed(true);
+    });
+  }
+
   useEffect(() => {
     const clip = video.current;
     if (!clip) return;
+    clip.muted = true;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let inView = false;
+    function syncPlayback() {
+      const enabled = manualPlay.current ?? !motion.matches;
+      if (!enabled || !inView || document.hidden || document.querySelector("dialog[open]")) {
+        clip.pause();
+      } else if (clip.paused) {
+        play(clip);
+      }
+    }
     const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) clip.pause();
+      inView = entry.isIntersecting;
+      syncPlayback();
     });
     observer.observe(clip);
-    const pause = () => {
-      if (document.hidden || document.querySelector("dialog[open]")) clip.pause();
-    };
-    document.addEventListener("visibilitychange", pause);
-    document.addEventListener("focusin", pause);
+    motion.addEventListener("change", syncPlayback);
+    document.addEventListener("visibilitychange", syncPlayback);
+    document.addEventListener("toggle", syncPlayback, true);
     return () => {
       observer.disconnect();
-      document.removeEventListener("visibilitychange", pause);
-      document.removeEventListener("focusin", pause);
+      motion.removeEventListener("change", syncPlayback);
+      document.removeEventListener("visibilitychange", syncPlayback);
+      document.removeEventListener("toggle", syncPlayback, true);
     };
-  }, []);
+  }, [failed]);
 
   function toggle() {
     const clip = video.current;
-    if (!clip.paused) return clip.pause();
-    clip.play().catch(error => {
-      if (error.name !== "AbortError") setFailed(true);
-    });
+    manualPlay.current = clip.paused;
+    if (clip.paused) play(clip);
+    else clip.pause();
   }
 
   const poster = <picture>

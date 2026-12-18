@@ -21,7 +21,7 @@ The checks cover the static HTML, layout overflow at 13 widths, keyboard navigat
 ## Replace the preview content
 
 - The photos in `public/media/` outside the Instagram gallery are placeholders. Replace them with approved photos and update the alt text in `src/content.js`. Include both `hero.webp` and `hero-small.webp` plus a 1200 × 630 `share.jpg` for link previews. Match the preload URLs and social metadata in `index.html`.
-- The hero defaults to the group photo. Play reel starts a silent, looping photo montage. Replace `public/media/preview.mp4` with an approved wide video or set `hero.video` to `null` for a poster alone. Keep the subjects on the right for the narrow mobile crop. Train, Connect and Live always use static photos.
+- The hero reel starts muted and loops while visible. Visitors can pause it. Reduced motion or blocked autoplay leaves the photo and Play reel button in place. Replace `public/media/preview.mp4` with an approved wide video or set `hero.video` to `null` for a poster alone. Keep the subjects on the right for the narrow mobile crop. Train, Connect and Live always use static photos.
 - Both signup paths and the footer contact link point to the No Limits questionnaire linked by @nolimits_atx. The two destinations in `src/content.js` can be changed separately. Typeform handles responses.
 - The header and footer use `public/media/logo.webp`, a smaller copy of `assets/no-limits-logo.png`. The browser icon uses the arrow mark from that logo.
 
