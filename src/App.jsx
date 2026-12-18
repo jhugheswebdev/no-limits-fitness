@@ -1,3 +1,4 @@
+import { memberGuides } from "./memberGuides.js";
 import React, { useEffect, useRef, useState } from "react";
 import { dialogOrbImage, heroImage, logoImage } from "./assets.js";
 import { demoData } from "./demoData.js";
@@ -579,26 +580,12 @@ function Dashboard() {
           <span>Client Guides</span>
         </div>
         <div className="resource-grid">
-          <a className="resource-link" href="https://firebasestorage.googleapis.com/v0/b/coach-266016.appspot.com/o/coaches%2FnQymGQ2UZ4hSiX3gWMPNavoRmB22%2Fcontent%2Ffiles%2FbrONVoRLiJaFiX4Tp8hQ%2FbrONVoRLiJaFiX4Tp8hQ.pdf?alt=media&token=91bbd200-7199-4db2-8f3d-a86e82baf8e7" target="_blank" rel="noopener noreferrer">
-            <span>Guide</span>
-            <strong>Holiday Eating & Supplement Guide</strong>
-          </a>
-          <a className="resource-link" href="https://firebasestorage.googleapis.com/v0/b/coach-266016.appspot.com/o/coaches%2FnQymGQ2UZ4hSiX3gWMPNavoRmB22%2Fcontent%2Ffiles%2FYaMy8QqlLK5XH2ALymJb%2FYaMy8QqlLK5XH2ALymJb.pdf?alt=media&token=69fbe98c-4c9d-4089-8096-051901727261" target="_blank" rel="noopener noreferrer">
-            <span>Cheat Sheet</span>
-            <strong>Meal Plan Swaps</strong>
-          </a>
-          <a className="resource-link" href="https://firebasestorage.googleapis.com/v0/b/coach-266016.appspot.com/o/coaches%2FnQymGQ2UZ4hSiX3gWMPNavoRmB22%2Fcontent%2Ffiles%2FCvUYsm4BtdRg5bGsVbk7%2FCvUYsm4BtdRg5bGsVbk7.pdf?alt=media&token=7d272fa1-6f2e-400b-9ed7-1a324eea937b" target="_blank" rel="noopener noreferrer">
-            <span>Nutrition</span>
-            <strong>Compliance Tips</strong>
-          </a>
-          <a className="resource-link" href="https://firebasestorage.googleapis.com/v0/b/coach-266016.appspot.com/o/coaches%2FnQymGQ2UZ4hSiX3gWMPNavoRmB22%2Fcontent%2Ffiles%2F0XxGMt0KXyeEUugL29dL%2F0XxGMt0KXyeEUugL29dL.png?alt=media&token=abc3eeea-bc66-47d4-adbf-94a0c81e3d83" target="_blank" rel="noopener noreferrer">
-            <span>Meals</span>
-            <strong>Recipes & Meals</strong>
-          </a>
-          <a className="resource-link" href="https://firebasestorage.googleapis.com/v0/b/coach-266016.appspot.com/o/coaches%2FnQymGQ2UZ4hSiX3gWMPNavoRmB22%2Fcontent%2Ffiles%2FHI9WhrbTqTVEXSW6t6KH%2FHI9WhrbTqTVEXSW6t6KH.png?alt=media&token=e28eb9d6-bb31-4ee9-a843-ccbdf4ae7a97" target="_blank" rel="noopener noreferrer">
-            <span>Success</span>
-            <strong>Success Cheat Sheet</strong>
-          </a>
+          {memberGuides.map(({ category, title, href }) => (
+            <a className="resource-link" key={title} href={href} target="_blank" rel="noopener noreferrer">
+              <span>{category}</span>
+              <strong>{title}</strong>
+            </a>
+          ))}
         </div>
       </section>
     </section>

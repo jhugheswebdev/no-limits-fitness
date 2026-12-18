@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 430" preserveAspectRatio="none" width="210" height="430">
+  <defs>
+    <filter id="edge" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="5" result="soft"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".022 .035" numOctaves="4" seed="2" result="noise"/>
+      <feDisplacementMap in="soft" in2="noise" scale="55" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".24 .44" numOctaves="3" seed="9" result="grain"/>
+      <feDisplacementMap in="rough" in2="grain" scale="17" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <path fill="white" d="M-60 -35 L221 -30 C172 29 81 21 87 120 C94 211 47 199 41 276 C39 345 -2 360 -21 405 L-55 436 Z" filter="url(#edge)"/>
+</svg>

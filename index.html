@@ -3,15 +3,41 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="No Limits Fitness personal training, trainer coaching, nutrition guidance, and client resources." />
-    <title>No Limits Fitness</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="/no-limits-fitness/assets/index-DjbIsfVQ.js"></script>
-    <link rel="stylesheet" crossorigin href="/no-limits-fitness/assets/index-D-2mQgam.css" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/media/favicon.png" />
+    <link rel="preload" as="image" href="/media/hero-small.webp?v=3" media="(max-width: 600px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/media/hero.webp?v=3" media="(min-width: 601px)" fetchpriority="high" />
+    <link rel="preload" as="font" type="font/woff2" href="/node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2" crossorigin />
+    <title>No Limits Fitness | Group Workouts &amp; Events in Austin, TX</title>
+    <meta name="description" content="Meet people in Austin through group strength training, field days and nights out dancing. Try a No Limits workout or see what’s coming up." />
+    <link rel="canonical" href="https://jhugheswebdev.github.io/no-limits-fitness/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="No Limits Fitness" />
+    <meta property="og:url" content="https://jhugheswebdev.github.io/no-limits-fitness/" />
+    <meta property="og:title" content="No Limits Fitness | Group Workouts &amp; Events in Austin, TX" />
+    <meta property="og:description" content="No Limits is a fitness community in Austin. Some days we get together to lift. Some nights we just go dancing." />
+    <meta property="og:image" content="https://jhugheswebdev.github.io/no-limits-fitness/media/share.jpg?v=3" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Three friends laughing together after a group workout" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "No Limits Fitness",
+        "alternateName": "No Limits ATX",
+        "url": "https://jhugheswebdev.github.io/no-limits-fitness/",
+        "logo": "https://jhugheswebdev.github.io/no-limits-fitness/media/logo.webp",
+        "sameAs": ["https://www.instagram.com/nolimits_atx/"],
+        "description": "A fitness and lifestyle community offering group strength training and social events in Austin, Texas.",
+        "areaServed": { "@type": "City", "name": "Austin", "containedInPlace": { "@type": "State", "name": "Texas" } }
+      }
+    </script>
   </head>
-  <body class="public-active">
+  <body>
+    <noscript><style>.menu-toggle, .video-control, .view-switch { display: none }</style></noscript>
     <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

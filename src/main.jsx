@@ -1,10 +1,19 @@
 import React from "react";
-import { createRoot } from "react-dom/client";
-import "../styles.css";
-import { App } from "./App.jsx";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import "@fontsource/anton/latin-400.css";
+import "@fontsource/barlow-condensed/latin-700.css";
+import "@fontsource-variable/dm-sans";
+import "./homepage.css";
+import { Homepage } from "./Homepage.jsx";
 
-createRoot(document.getElementById("root")).render(
+const root = document.getElementById("root");
+const app = (
   <React.StrictMode>
-    <App />
+    <Homepage />
   </React.StrictMode>
 );
+if (root.hasChildNodes()) {
+  hydrateRoot(root, app);
+} else {
+  createRoot(root).render(app);
+}

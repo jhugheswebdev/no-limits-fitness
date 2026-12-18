@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 58" preserveAspectRatio="none">
+  <defs>
+    <filter id="tear" x="-5%" y="-40%" width="110%" height="180%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".048 .15" numOctaves="5" result="noise" seed="13"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="24" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <g filter="url(#tear)">
+    <path fill="#f8f3e9" d="M-24 22 96 36 148 29 238 30 371 19 462 24 553 20 654 16 710 22 788 14 943 24 1036 20 1122 24 1165 20 1270 31 1380 27 1466 21V78H-24Z"/>
+    <path fill="#eb1420" d="M-24 20 89 29 131 35 247 23 356 20 442 21 479 18 553 17 648 10 710 16 798 19 904 19 963 24 1036 22 1138 14 1192 20 1284 25 1393 23 1466 33V78H-24Z"/>
+    <path fill="#0a0a0a" d="M-24 28 94 38 166 35 236 32 343 28 434 23 515 27 647 17 690 19 787 22 901 26 963 30 1001 27 1055 25 1135 24 1187 28 1273 31 1328 34 1466 30V78H-24Z"/>
+  </g>
+</svg>

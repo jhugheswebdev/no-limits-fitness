@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="156" height="170" viewBox="0 0 156 170">
+  <defs>
+    <filter id="fur" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence baseFrequency=".26" numOctaves="4" seed="4" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="9" xChannelSelector="G" yChannelSelector="B"/>
+    </filter>
+  </defs>
+  <rect width="156" height="170" fill="#a56741"/>
+  <g filter="url(#fur)" fill="#120d0b">
+    <path d="M13 21Q10 9 19 10T38 17Q47 19 43 30L38 40Q34 43 27 40L29 32Q36 28 30 21L24 19Q23 28 17 27ZM12 31Q9 40 24 44L22 34Z"/>
+    <path d="M77 10Q83 2 99 12T108 34L98 35Q98 19 89 21L83 24 70 21ZM65 30Q68 20 77 29L81 39 93 40Q99 50 83 48T65 30"/>
+    <path d="M115 57Q127 38 141 49L149 60 142 70 132 57 122 66ZM108 66Q117 67 118 76L132 78 138 72 143 80 134 91 116 87Z"/>
+    <path d="M38 74Q39 64 55 62L62 73 50 78 53 94Q39 99 38 74ZM69 67Q84 67 85 82T63 104Q53 101 58 95L71 87Z"/>
+    <path d="M72 135Q82 109 101 120L108 124 100 131Q85 128 86 144L79 148ZM91 149Q100 145 102 137T117 137Q116 150 102 157T91 149"/>
+    <path d="M11 117Q27 104 41 120L34 130Q21 121 18 135L11 142Q4 131 11 117ZM42 125Q55 133 41 148L30 154 21 144 36 138Z"/>
+    <path d="M124 14l5 10 7-3 2-12zM6 68l8-9 8 6-5 12-11-1zM91 97l7-3 4 11-10 6zM135 116l-6-9 11-4 7 12zM55 158l6-15 7 4-3 14zM131 146l9-10 6 7-10 12zM50 41l7-4 6 9-9 7zM17 93l7-5 6 10-11 6z"/>
+  </g>
+</svg>

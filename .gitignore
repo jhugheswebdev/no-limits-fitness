@@ -1,4 +1,7 @@
 node_modules/
 dist/
+.instagram-feed/
+.env.local
+.env.*.local
 .edge-*-smoke*/
 react-*-smoke.png

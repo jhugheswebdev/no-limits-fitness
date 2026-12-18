@@ -1,0 +1,44 @@
+name: Refresh Instagram gallery
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+
+permissions:
+  contents: write
+
+concurrency: instagram-feed
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Download a complete gallery before updating the feed
+        run: node scripts/instagram.mjs --feed
+      - name: Save only the gallery on its own branch
+        run: |
+          remote=$(git ls-remote --heads origin refs/heads/instagram-feed)
+          if [ -n "$remote" ]; then
+            git fetch --depth=1 origin refs/heads/instagram-feed
+            git switch -c instagram-feed FETCH_HEAD
+          else
+            git switch --orphan instagram-feed
+          fi
+          git rm -q --ignore-unmatch -- 'gallery/*.jpg'
+          mkdir -p gallery
+          cp .instagram-feed/{posts.json,*.jpg} gallery/
+          git add -- gallery
+          if git diff --cached --quiet; then
+            echo "Gallery unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh @nolimits_atx gallery"
+          git push origin HEAD:refs/heads/instagram-feed
