@@ -69,5 +69,5 @@ const examples = [
   },
 ];
 
-// Once connected, an empty calendar must stay empty, even in development.
-export const events = __CALENDAR_EVENTS__ ?? (import.meta.env.DEV ? examples : []);
+// Show the preview until a calendar is connected. An empty feed stays empty.
+export const events = __CALENDAR_EVENTS__ ?? examples;

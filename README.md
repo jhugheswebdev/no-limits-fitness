@@ -52,7 +52,7 @@ RSVP: https://example.org/register
 
 The importer expands recurring events over the next year, displays times in Austin and excludes private or cancelled entries. The page removes expired listings every minute. New dates, edits and cancellations arrive on a successful rebuild and page refresh. Use `npm test` to check the importer.
 
-Without a feed, the development server shows labeled examples. Production shows an invitation to try a workout until there are events. A connected empty feed does not display examples.
+Without a feed, both the local and live sites show three preview cards and an interactive calendar with clearly labeled sample dates. Connecting a calendar replaces the examples. If the connected calendar has no upcoming events, the site shows an invitation to try a group workout.
 
 ## Before publishing
 

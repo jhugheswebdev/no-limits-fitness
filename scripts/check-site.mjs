@@ -36,7 +36,6 @@ async function checkHomepage(width, height) {
   await page.goto(url);
   await page.evaluate(() => document.fonts.ready);
   assert.ok(!requests.some(r => r.includes("instagram.com") || new URL(r).pathname.endsWith(".mp4")));
-  assert.equal(await page.locator(".preview-note").count(), 0);
   assert.equal(await page.locator(".pillar img").count(), 3);
   assert.equal(await page.locator(".pillar :is(video,button)").count(), 0);
   assert.equal(await page.locator(".site-logo img").count(), 2);
@@ -66,6 +65,11 @@ async function checkHomepage(width, height) {
   await page.waitForURL(url + "#events");
   assert.ok(await page.evaluate(() =>
     document.querySelector("#events").getBoundingClientRect().top >= document.querySelector("header").offsetHeight));
+  if (server.config.define.__CALENDAR_EVENTS__ === "null") {
+    await checkEventPreview(page);
+  } else {
+    assert.equal(await page.locator(".preview-note").count(), 0);
+  }
   const profile = "https://www.instagram.com/nolimits_atx/";
   const feed = page.locator("#instagram");
   await feed.scrollIntoViewIfNeeded();
@@ -122,6 +126,25 @@ async function checkHomepage(width, height) {
   await page.waitForFunction(() => document.querySelector("video").getBoundingClientRect().bottom > 0);
   assert.ok(await reel.evaluate(v => v.paused), "Manual pause should persist");
   await context.close();
+}
+
+async function checkEventPreview(page) {
+  const events = page.locator("#events");
+  const note = events.locator(".preview-note");
+  assert.equal(await note.innerText(), "Event preview · Dates to come");
+  assert.deepEqual(await events.locator(".event-name").allTextContents(),
+    ["Trail run & coffee", "Cold plunge social", "No Limits field day"]);
+  await events.locator(".event img").evaluateAll(images => Promise.all(images.map(img => img.decode())));
+  await events.getByRole("button", { name: "View calendar" }).click();
+  assert.match(await note.innerText(), /dates are for preview only/i);
+  assert.equal(await events.locator(".agenda-item").count(), 3);
+  await events.locator(".days button").first().click();
+  await events.locator(".agenda-item").click();
+  const dialog = events.getByRole("dialog");
+  assert.match(await dialog.innerText(), /this date is unconfirmed/i);
+  assert.equal(await dialog.locator("a").count(), 0);
+  await page.keyboard.press("Escape");
+  await events.getByRole("button", { name: "View cards" }).click();
 }
 
 async function checkMembers(page, width) {
